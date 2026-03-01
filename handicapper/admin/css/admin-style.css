@@ -1,0 +1,1828 @@
+/**
+ * Handicapper Admin Styles
+ * Tabovi: Status | Leagues | Bookmakers | Betting Markets | Odds | Debug
+ * Responsive: Prilagođeno za sve ekrane (mobilni, tablet, desktop)
+ */
+
+/* ==========================================================================
+   GLOBAL - važi za sve tabove
+   ========================================================================== */
+
+.handicapper-wrap {
+    max-width: 1400px;
+    margin: 20px 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Tab navigacija */
+.nav-tab-wrapper {
+    margin: 20px 0;
+    border-bottom: 1px solid #c3c4c7;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.nav-tab {
+    margin-left: 0;
+    margin-right: 0;
+    font-size: 14px;
+    padding: 10px 18px;
+    background: #f6f7f7;
+    border: 1px solid #c3c4c7;
+    border-bottom: none;
+    color: #50575e;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border-radius: 4px 4px 0 0;
+}
+
+.nav-tab:hover {
+    background: #fff;
+    color: #2271b1;
+}
+
+.nav-tab-active,
+.nav-tab-active:hover {
+    background: #fff;
+    color: #2271b1;
+    border-bottom: 1px solid #fff;
+    margin-bottom: -1px;
+}
+
+.tab-content {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-top: none;
+    padding: 30px;
+    min-height: 500px;
+    border-radius: 0 4px 4px 4px;
+}
+
+/* ==========================================================================
+   STATUS TAB
+   ========================================================================== */
+
+/* API Key Form */
+#tab-status .api-key-form {
+    background: #f8f9fa;
+    border: 1px solid #e2e4e7;
+    padding: 25px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+}
+
+#tab-status .api-key-form h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #1d2327;
+    font-size: 1.3em;
+}
+
+#tab-status .form-table {
+    margin-bottom: 15px;
+}
+
+#tab-status .form-table th {
+    width: 150px;
+    padding: 15px 10px 15px 0;
+}
+
+#tab-status .regular-text {
+    width: 100%;
+    max-width: 500px;
+    padding: 8px 12px;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+}
+
+#tab-status .regular-text:focus {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+    outline: none;
+}
+
+/* Status Cards */
+#tab-status .status-card {
+    background: #fff;
+    border: 1px solid #e2e4e7;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+}
+
+#tab-status .status-card h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f1;
+    color: #1d2327;
+    font-size: 1.1em;
+}
+
+#tab-status .status-card p {
+    margin: 12px 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#tab-status .status-card strong {
+    color: #2271b1;
+    font-weight: 600;
+}
+
+/* Status Messages */
+#tab-status .notice {
+    margin: 20px 0;
+    padding: 12px 15px;
+    border-left-width: 4px;
+}
+
+#tab-status .notice-warning {
+    background: #fcf9e8;
+    border-left-color: #dba617;
+}
+
+#tab-status .button-primary {
+    background: #2271b1;
+    border-color: #2271b1;
+    color: #fff;
+    padding: 8px 20px;
+    height: auto;
+    font-size: 14px;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+#tab-status .button-primary:hover {
+    background: #135e96;
+    border-color: #135e96;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+#tab-status .button {
+    padding: 8px 20px;
+    height: auto;
+    font-size: 14px;
+    border-radius: 4px;
+}
+
+#tab-status #save-message {
+    margin-left: 15px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   LEAGUES TAB
+   ========================================================================== */
+
+/* Search */
+#tab-leagues .leagues-search {
+    margin-bottom: 25px;
+}
+
+#tab-leagues .leagues-search input {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px 15px;
+    border: 1px solid #8c8f94;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+#tab-leagues .leagues-search input:focus {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+    outline: none;
+}
+
+/* Countries Grid */
+#tab-leagues .countries-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+#tab-leagues .country-card {
+    background: #fff;
+    border: 1px solid #e2e4e7;
+    border-radius: 10px;
+    padding: 20px 15px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+#tab-leagues .country-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+    border-color: #2271b1;
+}
+
+#tab-leagues .country-flag {
+    font-size: 40px;
+    margin-bottom: 12px;
+    width: 60px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#tab-leagues .country-flag img {
+    max-width: 50px;
+    max-height: 30px;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#tab-leagues .country-name {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 5px;
+    color: #1d2327;
+}
+
+#tab-leagues .league-count {
+    font-size: 13px;
+    color: #666;
+    background: #f0f0f1;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-top: 8px;
+}
+
+/* Leagues Grid */
+#tab-leagues .leagues-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+#tab-leagues .league-card {
+    background: #fff;
+    border: 1px solid #e2e4e7;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.2s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+#tab-leagues .league-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border-color: #2271b1;
+}
+
+#tab-leagues .league-logo {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 5px;
+}
+
+#tab-leagues .league-logo img {
+    max-width: 50px;
+    max-height: 50px;
+    object-fit: contain;
+}
+
+#tab-leagues .league-info {
+    flex: 1;
+    min-width: 0;
+}
+
+#tab-leagues .league-name {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 4px;
+    color: #1d2327;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#tab-leagues .league-type {
+    font-size: 12px;
+    color: #666;
+    text-transform: capitalize;
+    background: #f0f0f1;
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+#tab-leagues .league-checkbox {
+    margin-left: auto;
+}
+
+#tab-leagues .league-checkbox label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #50575e;
+    background: #f0f0f1;
+    padding: 6px 12px;
+    border-radius: 30px;
+    transition: all 0.2s;
+}
+
+#tab-leagues .league-checkbox label:hover {
+    background: #2271b1;
+    color: #fff;
+}
+
+#tab-leagues .league-checkbox input[type="checkbox"] {
+    margin: 0;
+    width: 16px;
+    height: 16px;
+}
+
+/* Back button */
+#tab-leagues #back-to-countries {
+    font-size: 24px;
+    margin-right: 12px;
+    color: #2271b1;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+#tab-leagues #back-to-countries:hover {
+    background: #f0f0f1;
+    color: #135e96;
+}
+
+#tab-leagues #selected-country-name {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f0f1;
+}
+
+/* Loading */
+#tab-leagues .loading-countries {
+    padding: 60px 20px;
+    text-align: center;
+    background: #f8f9fa;
+    border-radius: 10px;
+    color: #666;
+    font-size: 15px;
+}
+
+#tab-leagues .loading-countries .spinner {
+    float: none;
+    margin: 0 10px 0 0;
+    vertical-align: middle;
+}
+
+/* ==========================================================================
+   BOOKMAKERS TAB
+   ========================================================================== */
+
+#tab-bookmakers .bookmakers-search {
+    margin-bottom: 25px;
+}
+
+#tab-bookmakers .bookmakers-search input {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px 15px;
+    border: 1px solid #8c8f94;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+#tab-bookmakers .bookmakers-search input:focus {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+    outline: none;
+}
+
+#tab-bookmakers .bookmakers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+#tab-bookmakers .bookmaker-card {
+    background: #fff;
+    border: 1px solid #e2e4e7;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+#tab-bookmakers .bookmaker-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+    border-color: #2271b1;
+}
+
+#tab-bookmakers .bookmaker-card.followed {
+    border-color: #008a20;
+    background: #f6fdf8;
+}
+
+#tab-bookmakers .bookmaker-logo {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 5px;
+    font-size: 24px;
+}
+
+#tab-bookmakers .bookmaker-logo img {
+    max-width: 40px;
+    max-height: 40px;
+    object-fit: contain;
+}
+
+#tab-bookmakers .bookmaker-info {
+    flex: 1;
+    min-width: 0;
+}
+
+#tab-bookmakers .bookmaker-name {
+    font-weight: 600;
+    font-size: 15px;
+    color: #1d2327;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#tab-bookmakers .bookmaker-checkbox {
+    margin-left: auto;
+}
+
+#tab-bookmakers .bookmaker-checkbox label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #50575e;
+    background: #f0f0f1;
+    padding: 6px 12px;
+    border-radius: 30px;
+    transition: all 0.2s;
+}
+
+#tab-bookmakers .bookmaker-checkbox label:hover {
+    background: #2271b1;
+    color: #fff;
+}
+
+#tab-bookmakers .bookmaker-checkbox input[type="checkbox"] {
+    margin: 0;
+    width: 16px;
+    height: 16px;
+}
+
+#tab-bookmakers .loading-bookmakers {
+    padding: 60px 20px;
+    text-align: center;
+    background: #f8f9fa;
+    border-radius: 10px;
+    color: #666;
+    font-size: 15px;
+}
+
+#tab-bookmakers .loading-bookmakers .spinner {
+    float: none;
+    margin: 0 10px 0 0;
+    vertical-align: middle;
+}
+
+/* Responsive za bookmakers tab */
+@media screen and (max-width: 768px) {
+    #tab-bookmakers .bookmakers-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    #tab-bookmakers .bookmaker-card {
+        padding: 15px;
+    }
+    
+    #tab-bookmakers .bookmaker-checkbox label {
+        padding: 4px 8px;
+        font-size: 12px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    #tab-bookmakers .bookmaker-card {
+        flex-wrap: wrap;
+    }
+    
+    #tab-bookmakers .bookmaker-checkbox {
+        width: 100%;
+        margin-left: 0;
+        margin-top: 10px;
+    }
+    
+    #tab-bookmakers .bookmaker-checkbox label {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ==========================================================================
+   BETTING MARKETS TAB - REDIZAJN (kao lige i kladionice)
+   ========================================================================== */
+
+#tab-markets .markets-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+#tab-markets .markets-info {
+    background: #f0f6fc;
+    padding: 12px 20px;
+    border-radius: 30px;
+    border: 1px solid #c5d9ed;
+    color: #2271b1;
+    font-weight: 500;
+}
+
+#tab-markets .markets-search {
+    margin-bottom: 30px;
+}
+
+#tab-markets .markets-search input {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 20px;
+    border: 1px solid #ddd;
+    border-radius: 30px;
+    font-size: 14px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    transition: all 0.2s;
+}
+
+#tab-markets .markets-search input:focus {
+    border-color: #2271b1;
+    box-shadow: 0 2px 10px rgba(34,113,177,0.1);
+    outline: none;
+}
+
+#tab-markets .markets-count {
+    margin-bottom: 20px;
+    padding: 8px 16px;
+    background: #f8f9fa;
+    border-radius: 20px;
+    display: inline-block;
+    font-weight: 500;
+    color: #50575e;
+}
+
+#tab-markets .markets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+#tab-markets .market-card {
+    background: #fff;
+    border: 1px solid #e2e4e7;
+    border-radius: 12px;
+    padding: 18px 16px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    position: relative;
+    overflow: hidden;
+}
+
+#tab-markets .market-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    border-color: #2271b1;
+}
+
+#tab-markets .market-card.main-market {
+    cursor: pointer;
+    border-left: 4px solid #2271b1;
+}
+
+#tab-markets .market-card.main-market:after {
+    content: "🔽";
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: #2271b1;
+    opacity: 0.6;
+}
+
+#tab-markets .market-card.main-market:hover:after {
+    opacity: 1;
+}
+
+#tab-markets .market-card.followed {
+    border-color: #008a20;
+    background: #f6fdf8;
+    border-left-color: #008a20;
+}
+
+#tab-markets .market-card.followed.main-market:after {
+    color: #008a20;
+}
+
+#tab-markets .market-icon {
+    width: 48px;
+    height: 48px;
+    background: #f0f6fc;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #2271b1;
+    flex-shrink: 0;
+}
+
+#tab-markets .market-card.followed .market-icon {
+    background: #e0f0e5;
+    color: #008a20;
+}
+
+#tab-markets .market-info {
+    flex: 1;
+    min-width: 0;
+}
+
+#tab-markets .market-name {
+    font-weight: 600;
+    font-size: 15px;
+    color: #1d2327;
+    margin-bottom: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-right: 25px;
+}
+
+#tab-markets .market-id {
+    font-size: 11px;
+    color: #8c8f94;
+    margin-bottom: 4px;
+}
+
+#tab-markets .market-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    background: #f0f0f1;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #50575e;
+}
+
+#tab-markets .market-subcount {
+    display: inline-block;
+    padding: 4px 12px;
+    background: #e7f0fd;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #2271b1;
+    margin-left: 8px;
+}
+
+#tab-markets .market-checkbox {
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+#tab-markets .market-checkbox label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    color: #50575e;
+    background: #f0f0f1;
+    padding: 6px 12px;
+    border-radius: 30px;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+#tab-markets .market-checkbox label:hover {
+    background: #2271b1;
+    color: #fff;
+}
+
+#tab-markets .market-checkbox input[type="checkbox"] {
+    margin: 0;
+    width: 14px;
+    height: 14px;
+}
+
+/* Sub-markets view */
+#tab-markets #submarkets-view {
+    margin-top: 30px;
+    background: #fafafa;
+    border-radius: 16px;
+    padding: 25px;
+    border: 1px solid #e2e4e7;
+}
+
+#tab-markets #selected-market-name {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px dashed #ddd;
+}
+
+#tab-markets #selected-market-name h3 {
+    margin: 0;
+    font-size: 20px;
+    color: #1d2327;
+}
+
+#tab-markets #back-to-markets {
+    width: 36px;
+    height: 36px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    cursor: pointer;
+    color: #2271b1;
+    transition: all 0.2s;
+}
+
+#tab-markets #back-to-markets:hover {
+    background: #2271b1;
+    color: #fff;
+    border-color: #2271b1;
+}
+
+#tab-markets .submarkets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 15px;
+}
+
+#tab-markets .sub-market {
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s;
+}
+
+#tab-markets .sub-market:hover {
+    border-color: #2271b1;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+}
+
+#tab-markets .sub-market.followed {
+    background: #f6fdf8;
+    border-color: #008a20;
+}
+
+#tab-markets .sub-market .market-value {
+    font-size: 12px;
+    color: #50575e;
+    background: #f5f5f5;
+    padding: 4px 10px;
+    border-radius: 30px;
+    display: inline-block;
+    margin-top: 5px;
+}
+
+#tab-markets .sub-market .market-value:before {
+    content: "📌";
+    margin-right: 4px;
+    font-size: 10px;
+}
+
+#tab-markets .loading-markets {
+    padding: 60px 20px;
+    text-align: center;
+    background: #f8f9fa;
+    border-radius: 16px;
+    color: #666;
+    font-size: 15px;
+}
+
+#tab-markets .loading-markets .spinner {
+    float: none;
+    margin: 0 10px 0 0;
+    vertical-align: middle;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+    #tab-markets .markets-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    #tab-markets .markets-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    #tab-markets .market-card {
+        padding: 15px;
+    }
+    
+    #tab-markets .market-name {
+        font-size: 14px;
+    }
+    
+    #tab-markets .market-checkbox label {
+        padding: 5px 10px;
+        font-size: 11px;
+    }
+    
+    #tab-markets .submarkets-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    #tab-markets #submarkets-view {
+        padding: 15px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    #tab-markets .market-card {
+        flex-wrap: wrap;
+    }
+    
+    #tab-markets .market-info {
+        width: 100%;
+    }
+    
+    #tab-markets .market-checkbox {
+        width: 100%;
+        margin-left: 0;
+    }
+    
+    #tab-markets .market-checkbox label {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ==========================================================================
+   ODDS TAB - KOMPLETAN CSS SA TVOJIM IZMENAMA
+   ========================================================================== */
+
+#tab-odds .odds-day-tabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 25px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 40px;
+    border: 1px solid #e2e4e7;
+    flex-wrap: wrap;
+}
+
+#tab-odds .day-tab {
+    padding: 10px 25px;
+    border: none;
+    background: transparent;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #50575e;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+#tab-odds .day-tab:hover {
+    background: #e9ecef;
+}
+
+#tab-odds .day-tab.active {
+    background: #2271b1;
+    color: white;
+}
+
+#tab-odds .date-picker-wrapper {
+    margin-left: auto;
+    display: flex;
+    gap: 5px;
+}
+
+#tab-odds .date-picker-wrapper input {
+    padding: 8px 12px;
+    border: 1px solid #8c8f94;
+    border-radius: 30px;
+    font-size: 13px;
+}
+
+#tab-odds .date-header {
+    margin: 20px 0;
+    padding: 10px 15px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    color: #1d2327;
+    font-size: 16px;
+}
+
+/* League grupe */
+#tab-odds .league-group {
+    margin-bottom: 30px;
+    background: #fff;
+    border: 1px solid #e2e4e7;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#tab-odds .league-header {
+    background: #f8f9fa;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eaeaea; /* Tanja linija */
+}
+
+#tab-odds .league-info-block {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #eaeaea; /* Tanja linija */
+}
+
+#tab-odds .league-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#tab-odds .league-name {
+    font-weight: 500;
+    color: #2271b1;
+    line-height: 1;
+}
+
+#tab-odds .league-info-inline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 28px;
+}
+
+#tab-odds .league-info-block .league-logo {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+#tab-odds .league-info-block .league-name {
+    font-weight: 600;
+    font-size: 15px;
+    color: #2271b1;
+}
+
+#tab-odds .league-logo-small {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    display: block;
+}
+
+/* Match kartica */
+#tab-odds .match-card {
+    padding: 20px;
+    border-bottom: 1px solid #f0f0f1;
+    background: #fff;
+}
+
+#tab-odds .match-card:last-child {
+    border-bottom: none;
+}
+
+#tab-odds .match-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 15px;
+    background: #ffffff;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+#tab-odds .match-header-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #eaeaea; /* Tanja linija */
+    line-height: 1;
+}
+
+#tab-odds .match-time-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f0f1;
+    color: #1d2327;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    height: 28px;
+    line-height: 1;
+}
+
+#tab-odds .teams {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    gap: 15px;
+}
+
+#tab-odds .teams-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+#tab-odds .team {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+#tab-odds .team.home {
+    color: #1d2327;
+}
+#tab-odds .team.away {
+    color: #1d2327;
+}
+#tab-odds .home-team {
+    justify-content: flex-end;
+}
+
+#tab-odds .away-team {
+    justify-content: flex-start;
+}
+
+#tab-odds .vs {
+    color: #999;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+#tab-odds .team-logo-small {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+/* Tabela */
+#tab-odds .odds-table-wrapper {
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-width: 100%;
+    border: 1px solid #e2e4e7;
+    border-radius: 4px;
+    margin: 15px 0;
+    background: #fff;
+    padding-bottom: 12px;
+}
+
+#tab-odds .odds-table-wrapper::-webkit-scrollbar {
+    height: 8px;
+    background: #f5f5f5;
+}
+
+#tab-odds .odds-table-wrapper::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+#tab-odds .odds-table-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+#tab-odds .odds-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: auto; /* Nema više fiksne širine */
+    table-layout: auto;
+    margin-bottom: 0;
+}
+
+/* Prva kolona (Bookmaker) - auto širina */
+#tab-odds .odds-table th:first-child,
+#tab-odds .odds-table td:first-child {
+    position: sticky;
+    left: 0;
+    background: white;
+    z-index: 10;
+    border-right: 2px solid #ddd;
+    white-space: nowrap;
+    width: auto;
+    min-width: auto;
+    max-width: none;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+#tab-odds .odds-table th:first-child {
+    background: #f0f0f1;
+    z-index: 20;
+}
+
+#tab-odds .odds-table td:first-child {
+    background: #ffffff;
+}
+
+#tab-odds .average-row td:first-child {
+    background: #f8f9fa !important;
+    font-weight: normal;
+}
+
+#tab-odds .movement-row td:first-child {
+    background: #f8f9fa !important;
+    font-weight: normal;
+}
+
+/* Kolone sa kvotama - auto širina */
+#tab-odds .odds-table th:not(:first-child),
+#tab-odds .odds-table td:not(:first-child) {
+    width: auto;
+    min-width: auto;
+    max-width: none;
+    padding: 8px 12px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Zaglavlje */
+#tab-odds .odds-table th {
+    background: #f0f0f1;
+    padding: 10px 12px;
+    text-align: center;
+    border: 1px solid #ddd;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#tab-odds .odds-table th:first-child {
+    text-align: left;
+    padding-left: 12px;
+}
+
+/* Match Winner (3 kolone) */
+#tab-odds .odds-table th:nth-child(2),
+#tab-odds .odds-table th:nth-child(3),
+#tab-odds .odds-table th:nth-child(4) {
+    background: #e8e8e8;
+}
+
+/* Goals (4 kolone) */
+#tab-odds .odds-table th:nth-child(5),
+#tab-odds .odds-table th:nth-child(6),
+#tab-odds .odds-table th:nth-child(7),
+#tab-odds .odds-table th:nth-child(8) {
+    background: #e0e0e0;
+}
+
+/* BTS (2 kolone) */
+#tab-odds .odds-table th:nth-child(9),
+#tab-odds .odds-table th:nth-child(10) {
+    background: #d8d8d8;
+}
+
+/* Ćelije */
+#tab-odds .odds-table td {
+    padding: 8px 12px;
+    text-align: center;
+    border: 1px solid #eee;
+    white-space: nowrap;
+}
+
+#tab-odds .odds-table td.odds-cell {
+    text-align: center;
+    font-family: 'Courier New', monospace;
+    font-size: 13px; /* Smanjeno sa 14px na 13px */
+    font-weight: normal; /* Uklonjen bold */
+    padding: 8px 12px;
+    color: #1d2327;
+    background: #fff;
+    letter-spacing: 0.5px;
+}
+
+#tab-odds .odds-table td:first-child {
+    text-align: left;
+    padding-left: 12px;
+    font-weight: 600;
+}
+
+/* Redovi */
+#tab-odds .bookmaker-row td.odds-cell {
+    background: #fff;
+}
+
+#tab-odds .average-row {
+    background: #f8f9fa;
+    border-top: 1px solid #666; /* Tanja linija */
+}
+
+#tab-odds .average-row td {
+    background: #f8f9fa;
+    font-size: 13px;
+    font-weight: normal;
+}
+
+#tab-odds .average-row td.odds-cell {
+    font-size: 13px;
+    font-weight: normal;
+}
+
+#tab-odds .movement-row {
+    background: #f8f9fa;
+    border-top: 1px solid #666; /* Tanja linija */
+}
+
+#tab-odds .movement-row td {
+    background: #f8f9fa;
+    font-size: 13px;
+    padding: 8px 12px;
+}
+
+#tab-odds .movement-row td.odds-cell {
+    font-size: 13px;
+    font-weight: normal;
+    color: #666;
+}
+
+/* Movement animacije i strelice */
+@keyframes blink-green {
+    0% { background-color: rgba(0, 138, 32, 0); }
+    50% { background-color: rgba(0, 138, 32, 0.15); }
+    100% { background-color: rgba(0, 138, 32, 0); }
+}
+
+@keyframes blink-red {
+    0% { background-color: rgba(214, 54, 56, 0); }
+    50% { background-color: rgba(214, 54, 56, 0.15); }
+    100% { background-color: rgba(214, 54, 56, 0); }
+}
+
+#tab-odds .movement-up {
+    color: #008a20;
+    font-weight: 600;
+    animation: blink-green 1.5s ease-in-out 2;
+}
+
+#tab-odds .movement-down {
+    color: #d63638;
+    font-weight: 600;
+    animation: blink-red 1.5s ease-in-out 2;
+}
+
+#tab-odds .movement-neutral {
+    color: #666;
+}
+
+#tab-odds .movement-up .arrow,
+#tab-odds .movement-down .arrow,
+#tab-odds .movement-neutral .arrow {
+    font-size: 16px;
+    margin-right: 4px;
+    display: inline-block;
+}
+
+#tab-odds .movement-up .arrow::before {
+    content: "▲";
+}
+
+#tab-odds .movement-down .arrow::before {
+    content: "▼";
+}
+
+#tab-odds .movement-neutral .arrow::before {
+    content: "–";
+}
+
+/* Bookmaker ime */
+#tab-odds .bookmaker-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: #1d2327;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Dugme za detalje */
+#tab-odds .match-footer {
+    margin-top: 10px;
+    text-align: right;
+}
+
+#tab-odds .view-details {
+    color: #2271b1;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+#tab-odds .view-details:hover {
+    text-decoration: underline;
+}
+
+/* Loading i prazna stanja */
+#tab-odds .loading-odds {
+    padding: 40px;
+    text-align: center;
+    background: #f8f9fa;
+    border-radius: 8px;
+    color: #666;
+}
+
+#tab-odds .loading-odds .spinner {
+    float: none;
+    margin: 0 10px 0 0;
+    vertical-align: middle;
+}
+
+#tab-odds .no-matches {
+    padding: 30px;
+    text-align: center;
+    background: #f8f9fa;
+    border-radius: 8px;
+    color: #666;
+    font-style: italic;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+    #tab-odds .odds-day-tabs {
+        flex-direction: column;
+        border-radius: 10px;
+    }
+    
+    #tab-odds .date-picker-wrapper {
+        margin-left: 0;
+        width: 100%;
+    }
+    
+    #tab-odds .date-picker-wrapper input {
+        width: 100%;
+    }
+    
+    #tab-odds .date-picker-wrapper button {
+        width: 100%;
+    }
+    
+    #tab-odds .match-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    #tab-odds .teams {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    #tab-odds .home-team, 
+    #tab-odds .away-team {
+        font-size: 14px;
+    }
+    
+    #tab-odds .league-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    
+    #tab-odds .odds-table th:first-child,
+    #tab-odds .odds-table td:first-child {
+        min-width: 140px;
+    }
+}
+
+#tab-odds .league-info-mini {
+    font-size: 12px;
+    color: #666;
+    margin-left: 15px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#tab-odds .league-logo-mini {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+/* Centriranje zaglavlja */
+#tab-odds .odds-table th {
+    text-align: center;
+    vertical-align: middle;
+}
+
+#tab-odds .odds-table th.bookmaker-col {
+    text-align: left;
+}
+
+/* Print stilovi */
+@media print {
+    #tab-odds .odds-day-tabs,
+    #tab-odds .date-picker-wrapper,
+    #tab-odds .match-footer,
+    #tab-odds .view-details {
+        display: none;
+    }
+    
+    #tab-odds .odds-table-wrapper {
+        overflow: visible;
+    }
+    
+    #tab-odds .odds-table {
+        min-width: auto;
+    }
+    
+    #tab-odds .odds-table td {
+        color: #000 !important;
+    }
+}
+
+/* ==========================================================================
+   DEBUG TAB - PROŠIRENJA
+   ========================================================================== */
+
+#tab-debug .debug-section {
+    background: #fff;
+    border: 1px solid #e2e4e7;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+
+#tab-debug .debug-section h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f1;
+    color: #1d2327;
+}
+
+#tab-debug .debug-section h3:before {
+    content: "📊";
+    margin-right: 8px;
+    font-size: 16px;
+}
+
+#tab-debug .debug-section:nth-child(1) h3:before { content: "🏆"; }
+#tab-debug .debug-section:nth-child(2) h3:before { content: "🎲"; }
+#tab-debug .debug-section:nth-child(3) h3:before { content: "🎯"; }
+#tab-debug .debug-section:nth-child(4) h3:before { content: "📌"; }
+
+#tab-debug .widefat {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+#tab-debug .widefat th {
+    text-align: left;
+    background: #f8f9fa;
+    padding: 10px;
+    font-weight: 600;
+}
+
+#tab-debug .widefat td {
+    padding: 10px;
+    border-bottom: 1px solid #f0f0f1;
+    vertical-align: middle;
+}
+
+#tab-debug .widefat tr:last-child td {
+    border-bottom: none;
+}
+
+#tab-debug .delete-item {
+    color: #d63638;
+    text-decoration: underline;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 13px;
+}
+
+#tab-debug .delete-item:hover {
+    color: #b32d2e;
+    text-decoration: none;
+}
+
+#tab-debug .loading-debug {
+    padding: 30px;
+    text-align: center;
+    background: #f8f9fa;
+    border-radius: 6px;
+    color: #666;
+}
+
+#tab-debug .loading-debug .spinner {
+    float: none;
+    margin: 0 10px 0 0;
+    vertical-align: middle;
+}
+
+#tab-debug .button {
+    margin-right: 10px;
+    padding: 8px 20px;
+    height: auto;
+}
+
+#clear-all {
+    background: #d63638;
+    border-color: #d63638;
+    color: #fff;
+}
+
+#clear-all:hover {
+    background: #b32d2e;
+    border-color: #b32d2e;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+    #tab-debug .widefat td {
+        display: block;
+        width: 100%;
+        padding: 8px 10px;
+    }
+    
+    #tab-debug .widefat td:first-child {
+        padding-top: 12px;
+    }
+    
+    #tab-debug .widefat td:last-child {
+        padding-bottom: 12px;
+    }
+    
+    #tab-debug .button {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN - za sve tabove
+   ========================================================================== */
+
+/* Tablet (768px - 1024px) */
+@media screen and (max-width: 1024px) {
+    .tab-content {
+        padding: 25px;
+    }
+    
+    #tab-leagues .countries-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 15px;
+    }
+    
+    #tab-leagues .leagues-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+}
+
+/* Mobilni (480px - 768px) */
+@media screen and (max-width: 768px) {
+    .nav-tab-wrapper {
+        flex-direction: column;
+        gap: 2px;
+    }
+    
+    .nav-tab {
+        border-radius: 4px;
+        border: 1px solid #c3c4c7;
+        margin-bottom: 2px;
+        text-align: center;
+    }
+    
+    .nav-tab-active,
+    .nav-tab-active:hover {
+        border-bottom: 1px solid #c3c4c7;
+        margin-bottom: 2px;
+    }
+    
+    .tab-content {
+        padding: 20px;
+        border-radius: 4px;
+    }
+    
+    /* Status tab */
+    #tab-status .form-table th {
+        width: 100%;
+        display: block;
+        padding-bottom: 5px;
+    }
+    
+    #tab-status .regular-text {
+        width: 100%;
+    }
+    
+    #tab-status .button-primary,
+    #tab-status .button {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    #tab-status #save-message {
+        margin-left: 0;
+        display: block;
+        text-align: center;
+    }
+    
+    /* Leagues tab */
+    #tab-leagues .countries-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 10px;
+    }
+    
+    #tab-leagues .country-card {
+        padding: 15px 10px;
+    }
+    
+    #tab-leagues .country-flag {
+        font-size: 30px;
+        width: 40px;
+        height: 30px;
+    }
+    
+    #tab-leagues .leagues-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    #tab-leagues .league-card {
+        padding: 15px;
+    }
+    
+    #tab-leagues .league-logo {
+        width: 50px;
+        height: 50px;
+    }
+    
+    #tab-leagues .league-logo img {
+        max-width: 40px;
+        max-height: 40px;
+    }
+    
+    #tab-leagues .league-checkbox label {
+        padding: 4px 8px;
+        font-size: 12px;
+    }
+    
+    /* Debug tab */
+    #tab-debug .widefat td:first-child {
+        width: 100%;
+        display: block;
+        padding-bottom: 5px;
+    }
+    
+    #tab-debug .widefat td {
+        display: block;
+        width: 100%;
+        padding: 8px 12px;
+    }
+}
+
+/* Mali mobilni (ispod 480px) */
+@media screen and (max-width: 480px) {
+    .tab-content {
+        padding: 15px;
+    }
+    
+    #tab-leagues .countries-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    #tab-leagues .country-card {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 15px;
+        padding: 12px;
+    }
+    
+    #tab-leagues .country-flag {
+        margin-bottom: 0;
+        width: auto;
+    }
+    
+    #tab-leagues .country-name {
+        margin-bottom: 0;
+    }
+    
+    #tab-leagues .league-count {
+        margin-left: auto;
+        margin-top: 0;
+    }
+    
+    #tab-leagues .league-card {
+        flex-wrap: wrap;
+    }
+    
+    #tab-leagues .league-checkbox {
+        width: 100%;
+        margin-left: 0;
+        margin-top: 10px;
+    }
+    
+    #tab-leagues .league-checkbox label {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ==========================================================================
+   PRINT STILOVI
+   ========================================================================== */
+
+@media print {
+    .nav-tab-wrapper,
+    .button,
+    .league-checkbox,
+    #back-to-countries {
+        display: none !important;
+    }
+    
+    .tab-content {
+        border: none;
+        padding: 0;
+    }
+    
+    .country-card,
+    .league-card {
+        break-inside: avoid;
+        border: 1px solid #000 !important;
+    }
+}
